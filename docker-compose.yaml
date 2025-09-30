@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  wiremock:
+    image: "wiremock/wiremock:latest"
+    container_name: my_wiremock
+    ports:
+      - "9090:8080"
+    volumes:
+      - ./wiremock/w:/home/wiremock
+    command:
+      --global-response-templating
+      --disable-gzip
+      --verbose
+      --https-truststore certs/ips-client-keystore.pfx
+      --truststore-password changeit
